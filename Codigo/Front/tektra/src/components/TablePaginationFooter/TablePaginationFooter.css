@@ -1,0 +1,186 @@
+/* ── TablePaginationFooter ─────────────────────────────────────────────────
+   Classe raiz: .tpf
+   Uso: <TablePaginationFooter ... />
+   Totalmente isolado — não depende de classes de nenhuma outra tela.
+────────────────────────────────────────────────────────────────────────── */
+
+.tpf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* Quando só há uma página: texto alinhado à esquerda sem os controles */
+.tpf--summary-only {
+  justify-content: flex-start;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Texto "Mostrando X a Y de Z resultados" */
+.tpf__summary {
+  white-space: nowrap;
+}
+
+/* Wrapper dos botões de navegação */
+.tpf__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* ── Botões de ícone: «  ‹  ›  » ── */
+.tpf__icon-btn {
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 600;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.35rem;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tpf__icon-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.tpf__icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Grupo de páginas numeradas ── */
+.tpf__pages {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0 0.15rem;
+}
+
+/* ── Botão de número de página ── */
+.tpf__page-btn {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tpf__page-btn:hover:not(.tpf__page-btn--active) {
+  background: #eef2f7;
+  border-color: #e5e7eb;
+}
+
+.tpf__page-btn--active {
+  background: #0f3d2e;
+  color: #ffffff;
+  font-weight: 600;
+  border-color: #0f3d2e;
+  cursor: default;
+}
+
+/* ── Reticências ── */
+.tpf__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.25rem;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* ── Responsivo ── */
+@media (max-width: 600px) {
+  .tpf {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tpf__controls {
+    justify-content: center;
+  }
+}
+
+/* ── Layout: card com tabela paginada ───────────────────────────────────────
+   Evita que TablePaginationFooter seja cortado em páginas com altura fixa.
+   Uso típico:
+     <div class="…__table-wrap tpf-table-card">
+       <div class="…__table-scroll tpf-table-card__scroll">…tabela…</div>
+       <TablePaginationFooter />
+     </div>
+────────────────────────────────────────────────────────────────────────── */
+
+.tpf-table-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tpf-table-card__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.tpf-table-card > .tpf {
+  flex-shrink: 0;
+}
+
+/* Wrapper intermediário (ex.: mov-page__table-wrap dentro do panel) */
+.tpf-table-card > *:not(.tpf):not(.tpf-table-card__scroll) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Em mobile, libera overflow para que o body faça o scroll */
+@media (max-width: 768px) {
+  .tpf-table-card {
+    overflow: visible;
+    min-height: 0;
+  }
+
+  .tpf-table-card__scroll {
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tpf-table-card > *:not(.tpf):not(.tpf-table-card__scroll) {
+    overflow: visible;
+  }
+}
+

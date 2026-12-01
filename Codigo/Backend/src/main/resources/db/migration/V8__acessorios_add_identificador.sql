@@ -1,0 +1,3 @@
+ALTER TABLE acessorios
+ADD COLUMN IF NOT EXISTS identificador VARCHAR(120);
+

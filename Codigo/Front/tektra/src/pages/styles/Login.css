@@ -1,0 +1,255 @@
+/* ─── Login Page ─────────────────────────────────────────────────────────── */
+.login-page {
+  --lp-bg:           #0d2519;
+  --lp-bg-glow:      rgba(26, 80, 44, 0.55);
+  --lp-card:         #192e21;
+  --lp-card-border:  rgba(255, 255, 255, 0.06);
+  --lp-input:        #0e2016;
+  --lp-input-border: rgba(255, 255, 255, 0.1);
+  --lp-badge:        #0e2016;
+  --lp-green:        #2dbc50;
+  --lp-green-hover:  #25a344;
+  --lp-label:        #87b89a;
+  --lp-placeholder:  #4e7a5e;
+  --lp-subtext:      #8aaa97;
+  --lp-error:        #f87171;
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3rem, 8vw, 7rem);
+  padding: clamp(1rem, 4vw, 3rem);
+  box-sizing: border-box;
+  background: var(--lp-bg);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+/* ─── Fundo ──────────────────────────────────────────────────────────────── */
+.login-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 55% 65% at 28% 50%, rgba(26, 80, 44, 0.45), transparent);
+}
+
+/* ─── Grade de pontos ────────────────────────────────────────────────────── */
+.login-dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, black 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 100% 0%, black 30%, transparent 100%);
+}
+
+/* ─── Marca ───────────────────────────────────────────────────────────────── */
+.login-brand {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-brand-logo {
+  display: block;
+  width: min(230px, 36vw);
+  height: auto;
+  object-fit: contain;
+}
+
+/* ─── Card ────────────────────────────────────────────────────────────────── */
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 375px);
+  background: var(--lp-card);
+  border: 1px solid var(--lp-card-border);
+  border-radius: 20px;
+  padding: 2.2rem clamp(1.5rem, 4vw, 2rem) 2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* badge cadeado */
+.login-card-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--lp-badge);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4ade80;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.login-card-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+.login-card-subtitle {
+  margin: 0 0 1.6rem;
+  font-size: 0.86rem;
+  color: var(--lp-subtext);
+  text-align: center;
+}
+
+.login-card form {
+  width: 100%;
+}
+
+/* ─── Campos ──────────────────────────────────────────────────────────────── */
+.login-field {
+  margin-bottom: 1rem;
+}
+
+.login-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--lp-label);
+}
+
+.login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input-wrap input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.62rem 2.4rem 0.62rem 2.4rem;
+  border: 1px solid var(--lp-input-border);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  background: var(--lp-input);
+  color: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-input-wrap input::placeholder {
+  color: var(--lp-placeholder);
+}
+
+.login-input-wrap input:focus {
+  outline: none;
+  border-color: rgba(74, 222, 128, 0.45);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15);
+}
+
+/* O Edge desenha um olho nativo no campo password. O login já tem o botão .login-eye. */
+.login-input-wrap input::-ms-reveal,
+.login-input-wrap input::-ms-clear {
+  display: none;
+}
+
+.login-input-icon {
+  position: absolute;
+  left: 0.82rem;
+  color: var(--lp-placeholder);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+/* toggle olho */
+.login-eye {
+  position: absolute;
+  right: 0.82rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--lp-placeholder);
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+  line-height: 1;
+}
+
+.login-eye:hover {
+  color: var(--lp-subtext);
+}
+
+/* ─── Erro ────────────────────────────────────────────────────────────────── */
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.1rem 0 0.85rem;
+  color: var(--lp-error);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+/* ─── Botão submit ────────────────────────────────────────────────────────── */
+.login-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.72rem 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--lp-green);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 20px rgba(45, 188, 80, 0.35);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: var(--lp-green-hover);
+  box-shadow: 0 6px 24px rgba(45, 188, 80, 0.45);
+}
+
+.login-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.login-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ─── Responsivo ──────────────────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  .login-page {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .login-brand-logo {
+    width: min(170px, 55vw);
+  }
+
+  .login-bg {
+    opacity: 0.9;
+  }
+}

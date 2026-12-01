@@ -1,0 +1,20 @@
+CREATE TABLE marcas (
+    id BIGSERIAL PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE modelos (
+    id BIGSERIAL PRIMARY KEY,
+    marca_id BIGINT NOT NULL REFERENCES marcas (id) ON DELETE RESTRICT,
+    nome VARCHAR(120) NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE tipos (
+    id BIGSERIAL PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE INDEX idx_modelos_marca ON modelos (marca_id);

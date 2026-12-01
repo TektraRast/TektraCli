@@ -1,0 +1,379 @@
+.user-permissions-wrap {
+  animation: user-permissions-in 0.22s ease;
+}
+
+@keyframes user-permissions-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-permissions {
+  margin-top: 0.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borda-clara, #e8ebe8);
+}
+
+/* ── Header ── */
+.user-permissions__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.user-permissions__title {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.95rem;
+  font-weight: var(--peso-titulo, 700);
+  color: var(--texto-escuro, #111);
+  letter-spacing: -0.01em;
+}
+
+.user-permissions__hint {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.8125rem;
+  font-weight: var(--peso-filtro, 500);
+  color: var(--texto-mutado, #666);
+  line-height: 1.45;
+  max-width: none;
+}
+
+.user-permissions__counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: var(--peso-filtro, 500);
+  color: var(--texto-mutado, #666);
+  padding: 0.2rem 0.55rem;
+  background: var(--cor-tabela-alt, #f2f6f5);
+  border-radius: 999px;
+}
+
+.user-permissions__counter strong {
+  color: var(--cor-primaria, #123929);
+  font-weight: var(--peso-titulo, 700);
+}
+
+.user-permissions__toolbar {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.user-permissions__toolbar-btn {
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--cor-primaria, #123929);
+  background: var(--cor-primaria, #123929);
+  color: #fff;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: var(--peso-comum, 600);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+.user-permissions__toolbar-btn:hover:not(:disabled) {
+  background: #0f2f22;
+  border-color: #0f2f22;
+}
+
+.user-permissions__toolbar-btn--ghost {
+  background: #fff;
+  color: var(--cor-primaria, #123929);
+  border-color: var(--borda-clara, #e8ebe8);
+}
+
+.user-permissions__toolbar-btn--ghost:hover:not(:disabled) {
+  background: var(--cor-tabela-alt, #f2f6f5);
+  border-color: #d1d5db;
+}
+
+.user-permissions__toolbar-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Panels — layout horizontal em telas largas ── */
+.user-permissions__panels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.user-permissions__panel {
+  background: #fff;
+  border: 1px solid var(--borda-clara, #e8ebe8);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem 0.85rem;
+  box-shadow: 0 1px 2px rgba(18, 57, 41, 0.04);
+}
+
+.user-permissions__panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #f0f2f0;
+}
+
+.user-permissions__panel-title {
+  font-size: 0.7rem;
+  font-weight: var(--peso-titulo, 700);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cor-primaria, #123929);
+}
+
+.user-permissions__panel-meta {
+  font-size: 0.7rem;
+  font-weight: var(--peso-comum, 600);
+  color: var(--texto-mutado, #666);
+  padding: 0.1rem 0.45rem;
+  background: var(--input-fundo, #f0f2f0);
+  border-radius: 4px;
+}
+
+.user-permissions__panel-link {
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: var(--peso-comum, 600);
+  color: var(--cor-secundaria, #1a3c34);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.user-permissions__panel-link:hover:not(:disabled) {
+  color: var(--cor-primaria, #123929);
+}
+
+.user-permissions__panel-link--clear {
+  color: var(--texto-mutado, #666);
+}
+
+.user-permissions__panel-link--clear:hover:not(:disabled) {
+  color: var(--cor-perigo, #fb0000);
+}
+
+.user-permissions__panel-link:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Option cards (checkbox) ── */
+.user-permissions__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+
+.user-permissions__notice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border-left: 3px solid #8fa897;
+  background: #f5f8f6;
+}
+
+.user-permissions__notice-icon {
+  flex-shrink: 0;
+  color: #5a7a68;
+}
+
+.user-permissions__notice-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: var(--peso-filtro, 500);
+  color: var(--texto-mutado, #666);
+  text-align: left;
+}
+
+.user-permissions__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--borda-clara, #e8ebe8);
+  border-radius: 8px;
+  background: var(--cor-superficie, #fbfcfc);
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+  user-select: none;
+}
+
+.user-permissions__option:hover:not(:has(.user-permissions__input:disabled)) {
+  border-color: #c5cdc9;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(18, 57, 41, 0.06);
+}
+
+.user-permissions__option.is-checked {
+  border-color: rgba(18, 57, 41, 0.35);
+  background: linear-gradient(135deg, #f4faf7 0%, #eef6f2 100%);
+  box-shadow: 0 1px 4px rgba(18, 57, 41, 0.08);
+}
+
+.user-permissions__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.user-permissions__option-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: var(--peso-filtro, 500);
+  color: var(--texto-escuro, #111);
+  line-height: 1.25;
+}
+
+.user-permissions__option.is-checked .user-permissions__option-label {
+  font-weight: var(--peso-comum, 600);
+  color: var(--cor-primaria, #123929);
+}
+
+.user-permissions__option-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1.5px solid #c5cdc9;
+  background: #fff;
+  color: transparent;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.15s ease;
+}
+
+.user-permissions__option.is-checked .user-permissions__option-mark {
+  background: var(--cor-primaria, #123929);
+  border-color: var(--cor-primaria, #123929);
+  color: #fff;
+  transform: scale(1.02);
+}
+
+.user-permissions__option:has(.user-permissions__input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.user-permissions__option:has(.user-permissions__input:focus-visible) {
+  outline: 2px solid var(--cor-primaria, #123929);
+  outline-offset: 2px;
+}
+
+/* Modal mais largo quando exibe permissões de funcionário */
+.rastreadores-modal-container--user-wide {
+  width: min(1140px, calc(100vw - 2rem));
+  max-width: min(1140px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2.5rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 2rem 2rem 1.75rem;
+  box-sizing: border-box;
+}
+
+.rastreadores-modal-container--user-wide .rastreadores-modal-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ── Responsivo ── */
+@media (max-width: 1024px) {
+  .user-permissions__panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rastreadores-modal-container--user-wide {
+    width: min(720px, calc(100vw - 1.5rem));
+    max-width: min(720px, calc(100vw - 1.5rem));
+  }
+}
+
+@media (max-width: 720px) {
+  .user-permissions__panels {
+    grid-template-columns: 1fr;
+  }
+
+  .user-permissions__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rastreadores-modal-container--user-wide {
+    width: calc(100vw - 1.25rem);
+    max-width: calc(100vw - 1.25rem);
+    padding: 1.5rem 1.25rem;
+  }
+
+  .rastreadores-modal-container--user-wide .rastreadores-modal-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-permissions__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-permissions__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .user-permissions__toolbar {
+    width: 100%;
+  }
+
+  .user-permissions__toolbar-btn {
+    flex: 1;
+  }
+
+  .user-permissions__panel-head {
+    flex-wrap: wrap;
+  }
+
+  .user-permissions__panel-link {
+    margin-left: 0;
+    width: 100%;
+    text-align: right;
+  }
+}

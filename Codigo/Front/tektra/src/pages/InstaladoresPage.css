@@ -1,0 +1,350 @@
+@import '../components/modals/InstModal.css';
+
+.inst-page {
+  padding: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.875rem;
+  color: #1a1a1a;
+  background: #fff;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.inst-page__top {
+  margin-bottom: 1.25rem;
+}
+
+.inst-page__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.02em;
+}
+
+.inst-page__subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.inst-page__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.inst-page__filters {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.inst-page__search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inst-page__search {
+  background: var(--filtro-bg);
+  border: 1px solid var(--filtro-borda);
+  border-radius: var(--filtro-raio);
+  padding: 0.6rem 2.2rem 0.6rem 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--texto-escuro);
+  width: 180px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.inst-page__search:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: var(--filtro-foco-anel);
+}
+
+.inst-page__search-icon {
+  position: absolute;
+  right: 0.75rem;
+  color: var(--texto-mutado);
+  pointer-events: none;
+}
+
+.inst-page__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--filtro-raio);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--peso-comum);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.inst-page__btn--filter {
+  background: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.inst-page__btn--filter:hover {
+  background: var(--cor-primaria-hover);
+}
+
+.inst-page__btn--primary {
+  background: #1a5c40;
+  color: #fff;
+}
+
+.inst-page__btn--primary:hover {
+  background: #164a33;
+}
+
+.inst-page__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.inst-page__table-wrap {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  overflow: hidden;
+}
+
+.inst-page__table-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.inst-page__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.inst-page__table thead th {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #111827;
+  padding: 0.9rem 1rem;
+  border-bottom: 2px solid #e5e7eb;
+  background: #fff;
+  white-space: nowrap;
+}
+
+.inst-page__table tbody td {
+  padding: 0.9rem 1rem;
+  font-size: 0.875rem;
+  color: #374151;
+  vertical-align: middle;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.inst-page__table tbody tr:last-child td { border-bottom: none; }
+.inst-page__table tbody tr:hover td { background-color: #f9fafb; }
+.inst-page__table tbody tr.is-alt td { background-color: #fafafa; }
+.inst-page__table tbody tr.is-alt:hover td { background-color: #f3f4f6; }
+
+.inst-page__cell-strong {
+  font-weight: 500;
+}
+
+.inst-page__cell-location {
+  max-width: 14rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inst-page__th-actions {
+  text-align: center;
+  width: 8rem;
+}
+
+.inst-page__actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.inst-page__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin: 0 0.08rem;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.inst-page__icon-btn:hover {
+  background: #eef1ee;
+}
+
+.inst-page__icon-edit {
+  color: #1565c0;
+}
+
+.inst-page__icon-view {
+  color: #1a5c40;
+}
+
+.inst-page__icon-del {
+  color: #c62828;
+}
+
+.inst-page__name-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  color: #1a5c40;
+  cursor: pointer;
+  text-align: left;
+}
+
+.inst-page__name-link:hover {
+  text-decoration: underline;
+}
+
+.inst-page__name-cell {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.inst-page__notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+.inst-page__notif-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.inst-page__row--notif td {
+  background: #fffbeb !important;
+  border-bottom-color: #fde68a !important;
+}
+
+.inst-page__row--notif:hover td {
+  background: #fef3c7 !important;
+}
+
+.inst-page__row--notif.is-alt td {
+  background: #fffbeb !important;
+}
+
+.inst-page__muted {
+  text-align: center;
+  color: #666;
+}
+
+
+/* ── Sort buttons ── */
+.inst-page__sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #111;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.inst-page__sort-btn:hover {
+  color: #1a5c40;
+}
+
+.inst-page__sort-icon {
+  flex-shrink: 0;
+}
+
+.inst-page__sort-icon--idle {
+  color: #bbb;
+}
+
+.inst-page__sort-icon--active {
+  color: #1a5c40;
+}
+
+@media (max-width: 720px) {
+  .inst-page__search {
+    width: 100%;
+  }
+
+  .inst-page__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .inst-page__toolbar,
+  .inst-page__filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inst-page__table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .inst-page__table {
+    min-width: 520px;
+  }
+}
+
+@media (max-width: 480px) {
+  .inst-page__title {
+    font-size: 1.25rem;
+  }
+
+  .inst-page__btn,
+  .inst-page__btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

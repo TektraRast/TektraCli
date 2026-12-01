@@ -1,0 +1,166 @@
+.package-modal {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+.package-modal__form {
+  padding: 2rem;
+}
+
+.package-modal__header {
+  margin-bottom: 1.15rem;
+}
+
+.package-modal__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.package-modal__body {
+  margin-bottom: 1.35rem;
+}
+
+.package-modal__subtitle {
+  margin: 0 0 1rem 0;
+  font-size: 0.875rem;
+  color: #6b6f6b;
+}
+
+.package-modal__error {
+  margin: 0 0 0.95rem 0;
+  font-size: 0.875rem;
+}
+
+.package-modal__grid {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.package-modal__grid--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.package-modal__grid--mt {
+  margin-top: 1.15rem;
+}
+
+.package-modal__field {
+  min-width: 0;
+}
+
+
+.package-modal__label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.35rem;
+}
+
+.package-modal__label-required {
+  color: #d32f2f;
+  font-weight: 700;
+}
+
+.package-modal__input {
+  width: 100%;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.package-modal__input:focus {
+  border: 1px solid #1a5c40;
+  outline: none;
+}
+
+.package-modal__input--error {
+  border: 1px solid #d32f2f;
+}
+
+.package-modal__input--error:focus {
+  border: 1px solid #d32f2f;
+}
+
+.package-modal__input:disabled {
+  background: #e9ecef;
+  cursor: not-allowed;
+}
+
+.package-modal__textarea {
+  display: block;
+  min-height: 4.5rem;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.package-modal__helper {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: #6b6f6b;
+}
+
+.package-modal__field-error {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+.package-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.package-modal__btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.package-modal__btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.package-modal__btn--cancel {
+  background: #dc3545;
+  color: #fff;
+}
+
+.package-modal__btn--cancel:hover {
+  background: #c82333;
+}
+
+.package-modal__btn--primary {
+  background: #1a5c40;
+  color: #fff;
+}
+
+.package-modal__btn--primary:hover {
+  background: #164a33;
+}
+
+@media (max-width: 720px) {
+  .package-modal__form {
+    padding: 1.35rem;
+  }
+
+  .package-modal__grid--1 {
+    grid-template-columns: 1fr;
+  }
+}
+

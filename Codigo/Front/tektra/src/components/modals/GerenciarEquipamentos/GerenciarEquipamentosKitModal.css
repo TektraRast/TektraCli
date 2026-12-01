@@ -1,0 +1,118 @@
+.rastreadores-modal-container--kit {
+  max-height: min(92vh, 900px);
+  overflow-y: auto;
+}
+
+.rastreadores-modal-row--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gm-kit-modal__section {
+  margin-top: 1.25rem;
+}
+
+.gm-kit-modal__section--selected {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--borda-clara);
+  border-radius: 8px;
+  background: var(--input-fundo, #f8f9fa);
+}
+
+.gm-kit-modal__section-title {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  font-weight: var(--peso-titulo);
+  color: var(--texto-escuro);
+}
+
+.gm-kit-modal__field {
+  margin-bottom: 0.65rem;
+}
+
+.gm-kit-modal__hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--texto-suave, #6b7280);
+}
+
+.gm-kit-modal__selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gm-kit-modal__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid rgba(45, 90, 61, 0.25);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--texto-escuro);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.gm-kit-modal__chip--acessorio {
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.gm-kit-modal__chip:hover:not(:disabled) {
+  background: rgba(251, 0, 0, 0.06);
+  border-color: rgba(251, 0, 0, 0.35);
+}
+
+.gm-kit-modal__chip:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.gm-kit-modal__chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gm-kit-modal__chip-remove {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--cor-perigo);
+}
+
+.gm-kit-modal__checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.75rem;
+}
+
+.gm-kit-modal__checks--scroll {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.gm-kit-modal__check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--texto-escuro);
+}
+
+.gm-kit-modal__error {
+  margin: 0.45rem 0 0;
+  color: var(--cor-perigo);
+  font-size: 0.75rem;
+  font-weight: var(--peso-filtro);
+}
+
+@media (max-width: 768px) {
+  .rastreadores-modal-row--2,
+  .gm-kit-modal__checks {
+    grid-template-columns: 1fr;
+  }
+}

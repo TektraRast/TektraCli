@@ -1,0 +1,183 @@
+/* ── AppLayout compatibility ── */
+body.correios-fullscreen-active { overflow: hidden; }
+body.correios-fullscreen-active .app-layout { min-height: 100dvh; min-height: 100svh; }
+body.correios-fullscreen-active .app-layout-nav { display: none; }
+.correios-page-root {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  width: 100%; height: 100%;
+}
+
+@media (max-width: 768px) {
+  .correios-page-root {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+}
+
+
+/* ── Page title ── */
+.correios-page__title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--texto-escuro, #111827);
+  margin: 0 0 0.15rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 900px) {
+  .correios-page__title {
+    font-size: 3.4rem;
+  }
+}
+
+/* ── Packages panel (table + footer wrapper) ── */
+.correios-page__packages-panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Evita borda dupla com o painel; o contorno fica só no painel */
+.correios-page__packages-panel > .MuiPaper-root:first-of-type {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* ── Table footer ── */
+.correios-page__table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.65rem 1rem;
+  margin: 0;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-family: var(--fonte-principal, inherit);
+  font-size: 0.8125rem;
+  font-weight: var(--peso-filtro, 500);
+  color: var(--texto-mutado, #6b7280);
+}
+
+/* Só texto "Mostrando…" — sem controles de página (≤ limite por página) */
+.correios-page__table-footer--summary-only {
+  justify-content: flex-start;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.correios-page__table-footer-summary {
+  white-space: nowrap;
+}
+
+/* ── Pagination controls ── */
+.correios-page__table-footer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem 1rem;
+  flex-shrink: 0;
+}
+
+/* Paginação híbrida: « ‹ números … › » */
+.correios-page__table-footer-controls--hybrid {
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.correios-page__pagination-icon {
+  font-family: var(--fonte-principal, inherit);
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: var(--peso-titulo, 600);
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.35rem;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: var(--texto-escuro, #374151);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.correios-page__pagination-icon:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.correios-page__pagination-icon:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.correios-page__pagination-pages {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0 0.15rem;
+}
+
+.correios-page__pagination-num {
+  font-family: var(--fonte-principal, inherit);
+  font-size: 0.8125rem;
+  font-weight: var(--peso-comum, 500);
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--texto-escuro, #374151);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.correios-page__pagination-num:hover:not(.correios-page__pagination-num--active) {
+  background: #eef2f7;
+  border-color: #e5e7eb;
+}
+
+.correios-page__pagination-num--active {
+  background: #0f3d2e;
+  color: #ffffff;
+  font-weight: var(--peso-titulo, 600);
+  border-color: #0f3d2e;
+  cursor: default;
+}
+
+.correios-page__pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.25rem;
+  color: var(--texto-mutado, #9ca3af);
+  font-size: 0.85rem;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .correios-page__table-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .correios-page__table-footer-controls--hybrid {
+    justify-content: center;
+  }
+}

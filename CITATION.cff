@@ -1,0 +1,36 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+title: TEKTRA  
+authors:
+  - family-names: Jansen Oliveira
+    given-names: Arthur
+  - family-names: Augusto Magalhães Marques
+    given-names: Diogo
+  - family-names: Soares Oliveira Cunha
+    given-names: Fernanda
+  - family-names: Lacerda Lemos da Silva
+    given-names: Gabriel
+  - family-names: Bomfim Victor
+    given-names: João Pedro
+  - family-names: Neri Stankunas
+    given-names: Maria Clara
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Carlos da Silva
+    given-names: Luiz
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Hanne Soares de Andrade
+    given-names: Michelle
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Ribeiro de Carvalho Junior
+    given-names: Nelson
+keywords:
+  - Rastreamento
+  - Telemetria
+  - Gestão de Ativos, Comodato e Logística
+repository-code: https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti3-9577100-tektra
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-07-01

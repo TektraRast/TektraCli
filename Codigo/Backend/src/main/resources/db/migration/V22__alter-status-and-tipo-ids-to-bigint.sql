@@ -1,0 +1,5 @@
+ALTER TABLE status_ocorrencia
+ALTER COLUMN id TYPE BIGINT;
+
+ALTER TABLE tipo_ocorrencia
+ALTER COLUMN id TYPE BIGINT;

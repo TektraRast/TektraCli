@@ -1,0 +1,268 @@
+/* Modal compartilhado: instaladores, clientes (comodato), etc. */
+.inst-modal {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+}
+
+.inst-modal__form {
+  padding: 2rem;
+}
+
+.inst-modal__header {
+  margin-bottom: 1.15rem;
+}
+
+.inst-modal__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.inst-modal__section-title {
+  margin: 1.25rem 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #1a5c40;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.inst-modal__body {
+  margin-bottom: 1.35rem;
+}
+
+.inst-modal__grid {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.inst-modal__grid--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.inst-modal__grid--3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.inst-modal__grid--4 {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.inst-modal__grid--cep-end {
+  grid-template-columns: 1fr 2fr 0.6fr;
+}
+
+.inst-modal__grid--mt {
+  margin-top: 0.65rem;
+}
+
+.inst-modal__field {
+  min-width: 0;
+}
+
+.inst-modal__label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.35rem;
+}
+
+.inst-modal__required {
+  color: var(--cor-perigo);
+}
+
+.inst-modal__field-error {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--cor-perigo);
+}
+
+.inst-modal__input {
+  width: 100%;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.inst-modal__input:focus {
+  border: 1px solid #1a5c40;
+  outline: none;
+}
+
+.inst-modal__input--error {
+  border-color: var(--cor-perigo);
+}
+
+.inst-modal__input:disabled {
+  background: #e9ecef;
+  cursor: not-allowed;
+}
+
+.inst-modal__input--select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #6b6f6b 50%),
+    linear-gradient(135deg, #6b6f6b 50%, transparent 50%),
+    linear-gradient(to right, transparent, transparent);
+  background-position:
+    calc(100% - 16px) calc(50% - 3px),
+    calc(100% - 11px) calc(50% - 3px),
+    calc(100% - 2.2rem) 50%;
+  background-size:
+    6px 6px,
+    6px 6px,
+    1px 1.75rem;
+  background-repeat: no-repeat;
+  padding-right: 2.35rem;
+}
+
+.inst-modal__textarea {
+  width: 100%;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: #333;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.inst-modal__textarea:focus {
+  border: 1px solid #1a5c40;
+  outline: none;
+}
+
+.inst-modal__textarea:disabled {
+  background: #e9ecef;
+  cursor: not-allowed;
+}
+
+.inst-modal__cep-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inst-modal__cep-wrap .inst-modal__input {
+  padding-right: 2.2rem;
+}
+
+.inst-modal__cep-loading {
+  position: absolute;
+  right: 0.7rem;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #d0d4d0;
+  border-top-color: #1a5c40;
+  border-radius: 50%;
+  animation: inst-modal-cep-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes inst-modal-cep-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.inst-modal__checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.inst-modal__checkbox-row input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #1a5c40;
+  cursor: pointer;
+}
+
+.inst-modal__checkbox-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+}
+
+.inst-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.inst-modal__btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.inst-modal__btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.inst-modal__btn--cancel {
+  background: #dc3545;
+  color: #fff;
+}
+
+.inst-modal__btn--cancel:hover:not(:disabled) {
+  background: #c82333;
+}
+
+.inst-modal__btn--primary {
+  background: #1a5c40;
+  color: #fff;
+}
+
+.inst-modal__btn--primary:hover:not(:disabled) {
+  background: #164a33;
+}
+
+@media (max-width: 720px) {
+  .inst-modal__form {
+    padding: 1.35rem;
+  }
+
+  .inst-modal__grid--2,
+  .inst-modal__grid--3,
+  .inst-modal__grid--4,
+  .inst-modal__grid--cep-end {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .inst-modal__form {
+    padding: 1rem;
+  }
+
+  .inst-modal__footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .inst-modal__btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem 1rem;
+  }
+}
+

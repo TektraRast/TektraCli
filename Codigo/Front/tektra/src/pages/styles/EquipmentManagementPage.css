@@ -1,0 +1,441 @@
+/* ── EquipmentManagementPage ───────────────────────────────────────────────── */
+
+/* ── Tabs shell (main) ── */
+.equipment-mgmt-page__tabs-shell {
+  margin-top: 0.05rem;
+  margin-bottom: 0;
+}
+
+.equipment-mgmt-page__toolbar-divider {
+  padding-top: 0;
+}
+
+.equipment-mgmt-page__btn-icon {
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.equipment-mgmt-page__subtabs-shell {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+/* Legado – search grow (não mais usado mas mantido por segurança) */
+.equipment-mgmt-page__search-grow {
+  flex: 1 1 auto;
+  min-width: 12rem;
+  max-width: 22rem;
+}
+
+.equipment-mgmt-page__search-grow .accessories-page__input {
+  width: 100%;
+  padding-right: 2.1rem;
+}
+
+.equipment-mgmt-page__models-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.equipment-mgmt-page__table-th-actions {
+  text-align: center;
+}
+
+.equipment-mgmt-page__th-expand {
+  width: 2.75rem;
+}
+
+.equipment-mgmt-page__expand-btn {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 6px;
+  border: 1px solid #cfd6cf;
+  background: #fff;
+  color: #354035;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.equipment-mgmt-page__expanded-row td {
+  background: #fff;
+  border-bottom: 1px solid #e8ebe8;
+}
+
+.equipment-mgmt-page__chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.3rem 0;
+}
+
+.equipment-mgmt-page__chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  background: #e7f2ea;
+  border: 1px solid #c7dfcf;
+  font-size: 0.78rem;
+  color: #20553a;
+  font-weight: 600;
+}
+
+/* ── Header redesign ── */
+.equip-mgmt__top {
+  padding-bottom: 0;
+}
+
+.equip-mgmt__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+.equip-mgmt__icon-block {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+}
+
+.equip-mgmt__title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.equip-mgmt__subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ── Sub-tabs inside the panel (Marcas / Modelos) ── */
+.equip-mgmt__panel-subtabs {
+  padding: 0 0 0.02rem;
+  border-bottom: 0;
+}
+
+.equip-mgmt__subtabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem;
+  background: linear-gradient(180deg, #f8faf9 0%, #f2f6f3 100%);
+  border: 1px solid #dfe7e2;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+.equip-mgmt__subtab {
+  position: relative;
+  min-width: 102px;
+  padding: 0.38rem 0.92rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #5f6d64;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.equip-mgmt__subtab:hover {
+  color: #123929;
+  background: #edf4ef;
+  border-color: #deebe2;
+}
+
+.equip-mgmt__subtab.is-active {
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(135deg, #0f4d35 0%, #1d6b49 100%);
+  border-color: #185a40;
+  box-shadow: 0 4px 10px rgba(20, 90, 63, 0.28);
+}
+
+.equip-mgmt__subtab::after {
+  display: none;
+}
+
+/* ── Panel card (wraps toolbar + table + pagination) ── */
+.equip-mgmt__panel {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.equip-mgmt__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.42rem;
+  padding: 0 0 0.02rem;
+}
+
+.equip-mgmt__stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  min-height: 74px;
+  padding: 0.8rem 0.9rem;
+}
+
+.equip-mgmt__stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.equip-mgmt__stat-icon--total {
+  background: #e8f5ec;
+  color: #1d6b49;
+}
+
+.equip-mgmt__stat-icon--ativo {
+  background: #ecfdf3;
+  color: #15803d;
+}
+
+.equip-mgmt__stat-icon--inativo {
+  background: #fff1f2;
+  color: #dc2626;
+}
+
+.equip-mgmt__stat-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.equip-mgmt__stat-text span {
+  color: #6b7280;
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.equip-mgmt__stat-text strong {
+  margin-top: 0.25rem;
+  color: #111827;
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+/* ── Toolbar inside panel ── */
+.equip-mgmt__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.46rem 1rem 0.48rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.equip-mgmt__toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.equip-mgmt__search-wrap {
+  position: relative;
+  flex: 0 1 238px;
+  min-width: 0;
+  max-width: 238px;
+}
+
+.equip-mgmt__search-icon {
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--texto-mutado);
+  pointer-events: none;
+}
+
+.equip-mgmt__search-input {
+  width: 100%;
+  height: var(--filtro-altura);
+  padding: 0.45rem 0.75rem 0.45rem 2.25rem;
+  border: 1px solid var(--filtro-borda);
+  border-radius: var(--filtro-raio);
+  font: inherit;
+  font-size: 0.875rem;
+  background: var(--filtro-bg);
+  color: var(--texto-escuro);
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  box-sizing: border-box;
+}
+
+.equip-mgmt__search-input:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: var(--filtro-foco-anel);
+}
+
+/* ── Primary action button (Nova Marca / Novo Modelo / etc) ── */
+.equip-mgmt__btn-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 38px;
+  padding: 0 1.25rem;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #123929 0%, #1a5540 100%);
+  color: #fff;
+  transition: opacity 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.equip-mgmt__btn-new:hover {
+  opacity: 0.92;
+  box-shadow: 0 4px 10px rgba(18, 57, 41, 0.28);
+  transform: translateY(-1px);
+}
+
+/* ── Table scroll wrapper ── */
+.equip-mgmt__table-scroll {
+  margin-top: 0.1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── "Ativo" badge ── */
+.equip-mgmt__ativo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.equip-mgmt__ativo-badge--sim {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.equip-mgmt__ativo-badge--nao {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ── Action icon buttons (edit / delete) ── */
+.equip-mgmt__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  margin: 0 0.15rem;
+}
+
+.equip-mgmt__icon-btn--edit {
+  border: none;
+  background: transparent;
+  color: var(--cor-secundaria, #1a5c40);
+}
+
+.equip-mgmt__icon-btn--edit:hover {
+  background: var(--input-fundo, #f3f4f6);
+  border-color: transparent;
+}
+
+.equip-mgmt__icon-btn--del {
+  border: none;
+  background: transparent;
+  color: var(--cor-perigo, #dc2626);
+}
+
+.equip-mgmt__icon-btn--del:hover {
+  background: var(--input-fundo, #f3f4f6);
+  border-color: transparent;
+}
+
+.equip-mgmt__muted-cell {
+  color: #9ca3af;
+}
+
+@media (max-width: 900px) {
+  .equip-mgmt__stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .equip-mgmt__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .equip-mgmt__toolbar,
+  .equip-mgmt__filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .equip-mgmt__search,
+  .equip-mgmt__input {
+    width: 100%;
+  }
+
+  .equip-mgmt__table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .equip-mgmt__table {
+    min-width: 540px;
+  }
+}
+
+@media (max-width: 480px) {
+  .equip-mgmt__btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .equip-mgmt__title {
+    font-size: 1.25rem;
+  }
+}
+

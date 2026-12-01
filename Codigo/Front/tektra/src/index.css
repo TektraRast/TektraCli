@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600;700&display=swap');
+
+:root {
+  /* Cores do projeto */
+  --cor-primaria: #123929;
+  --cor-secundaria: #1a3c34;
+  --cor-perigo: #FB0000;
+  --cor-tabela-alt: #F2F6F5;
+  --cor-superficie: #FBFCFC;
+  --cor-fundo: #FFFFFF;
+
+  /* Neutros */
+  --texto-escuro: #111111;
+  --texto-mutado: #666666;
+  --borda-clara: #e8ebe8;
+  --input-fundo: #f0f2f0;
+
+  /* Inter */
+  --fonte-principal: 'Inter', system-ui, -apple-system, sans-serif;
+  --peso-titulo: 700;
+  --peso-comum: 600;
+  --peso-filtro: 500;
+
+  /* ===== Filtros padronizados (usado em todas as telas) ===== */
+  --cor-primaria-hover: #0d2a1e;
+  --filtro-altura: 40px;
+  --filtro-raio: 8px;
+  --filtro-borda: var(--borda-clara);
+  --filtro-bg: var(--cor-fundo);
+  --filtro-foco-anel: 0 0 0 3px rgba(18, 57, 41, 0.12);
+  --filtro-limpar-hover: #f0f7f4;
+}
+
+html {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: var(--fonte-principal);
+  font-weight: var(--peso-comum);
+  background-color: var(--cor-fundo);
+  color: var(--texto-escuro);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Shell React */
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Utilitário: tabela com scroll horizontal no mobile ── */
+.table-scroll-x {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Em telas pequenas, libera o overflow do root para scroll vertical */
+@media (max-width: 768px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    overflow-x: hidden;
+  }
+}
+
+/* Títulos */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--fonte-principal);
+  font-weight: var(--peso-titulo);
+  color: var(--cor-primaria);
+  margin: 0;
+}
+
+/* SweetAlert2 acima do MUI Dialog/Modal (padrão ~1300) e demais camadas */
+.swal2-container {
+  z-index: 15000 !important;
+}
+
+/* Botões Confirma / Cancela nas extremidades */
+.swal2-actions {
+  justify-content: space-between !important;
+  gap: 0 !important;
+  padding: 0 1.75rem !important;
+  width: 100% !important;
+}
+
+/* Modal com um único botão (ex.: sessão encerrada) */
+.swal2-actions:not(:has(.swal2-cancel)) {
+  justify-content: center !important;
+}
+
+/* ================================================
+   Autocomplete MUI — rolagem global (6 itens)
+   Aplica-se a todos os Autocomplete do sistema.
+   ================================================ */
+.MuiAutocomplete-listbox {
+  max-height: 216px !important;  /* 6 × 36 px */
+  overflow-y: auto !important;
+  padding: 4px 0 !important;
+}
+
+.MuiAutocomplete-option {
+  font-size: 0.875rem;
+  font-family: var(--fonte-principal);
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+}
+
+.MuiAutocomplete-paper {
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Rótulo de grupo (ex: agendamentos) */
+.MuiAutocomplete-groupLabel {
+  font-size: 0.75rem;
+  font-family: var(--fonte-principal);
+  font-weight: var(--peso-titulo);
+  color: var(--cor-primaria);
+  background-color: #f3faf6;
+  line-height: 2;
+}

@@ -1,0 +1,214 @@
+/* Modal de formulário — mesmo padrão visual de RastreadoresPage */
+.rastreadores-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 20px;
+}
+
+.rastreadores-modal-container {
+  background: var(--cor-fundo);
+  width: 100%;
+  max-width: 850px;
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.rastreadores-modal-header {
+  border-bottom: 1px solid var(--borda-clara);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.rastreadores-modal-header h2 {
+  font-size: 1.6rem;
+  font-weight: var(--peso-titulo);
+  margin: 0;
+  color: var(--texto-escuro);
+}
+
+.rastreadores-modal-alert {
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(251, 0, 0, 0.24);
+  border-radius: 8px;
+  background: rgba(251, 0, 0, 0.08);
+  color: var(--cor-perigo);
+  font-size: 0.875rem;
+  font-weight: var(--peso-filtro);
+  padding: 0.8rem 1rem;
+}
+
+.rastreadores-modal-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.rastreadores-modal-row:last-of-type {
+  margin-bottom: 0;
+}
+
+.rastreadores-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  position: relative;
+}
+
+.rastreadores-modal-field .app-select {
+  width: 100%;
+}
+
+.rastreadores-modal-field label {
+  font-weight: var(--peso-titulo);
+  font-size: 0.85rem;
+  color: var(--texto-escuro);
+}
+
+.rastreadores-modal-required {
+  color: var(--cor-perigo);
+}
+
+.rastreadores-modal-input {
+  box-sizing: border-box;
+  height: 40px;
+  width: 100%;
+  background-color: var(--input-fundo);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  font-weight: var(--peso-filtro);
+  color: var(--texto-escuro);
+  outline: none;
+  margin: 0;
+  transition: border-color 0.2s ease;
+}
+
+.rastreadores-modal-input:focus {
+  border-color: var(--cor-secundaria);
+}
+
+.rastreadores-modal-input--error {
+  border-color: var(--cor-perigo);
+}
+
+.rastreadores-modal-input--error:focus {
+  border-color: var(--cor-perigo);
+}
+
+.rastreadores-modal-input:disabled,
+.rastreadores-modal-input[readonly] {
+  background-color: #e9ecef;
+  color: var(--texto-mutado);
+  cursor: not-allowed;
+}
+
+.rastreadores-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+}
+
+.rastreadores-modal__btn-cancel {
+  background-color: var(--cor-perigo);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.7rem 2.5rem;
+  font-weight: var(--peso-titulo);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.rastreadores-modal__btn-cancel:hover:not(:disabled) {
+  background-color: #c80000;
+}
+
+.rastreadores-modal__btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rastreadores-modal__btn-save {
+  background-color: var(--cor-primaria);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.7rem 2.5rem;
+  font-weight: var(--peso-titulo);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.rastreadores-modal__btn-save:hover:not(:disabled) {
+  background-color: #0e2b1e;
+}
+
+.rastreadores-modal__btn-save:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rastreadores-modal-field-error {
+  color: var(--cor-perigo);
+  font-size: 0.75rem;
+  font-weight: var(--peso-filtro);
+}
+
+@media (max-width: 768px) {
+  .rastreadores-modal-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rastreadores-modal-container {
+    padding: 1.5rem;
+    max-width: 100%;
+  }
+
+  .rastreadores-modal-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .rastreadores-modal-container {
+    border-radius: 16px 16px 0 0;
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .rastreadores-modal-overlay {
+    padding: 0;
+  }
+
+  .rastreadores-modal-container {
+    border-radius: 16px 16px 0 0;
+    padding: 1.25rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .rastreadores-modal-footer {
+    flex-direction: column-reverse;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .rastreadores-modal__btn-cancel,
+  .rastreadores-modal__btn-save {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem 1rem;
+  }
+}
+

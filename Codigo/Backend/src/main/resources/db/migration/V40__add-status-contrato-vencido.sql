@@ -1,0 +1,3 @@
+-- Status operacional CONTRATO_VENCIDO: contrato customizado (< 12 meses) vencido com equipamento ainda em campo.
+-- Valores possíveis incluem: DISPONIVEL, EM_USO, EM_MANUTENCAO, DANIFICADO,
+-- AGUARDANDO_RETIRADA, RETIRADA_AGENDADA, CONTRATO_VENCIDO

@@ -1,0 +1,2 @@
+ALTER TABLE acessorios
+    ADD COLUMN IF NOT EXISTS tipo_detalhe VARCHAR(120);

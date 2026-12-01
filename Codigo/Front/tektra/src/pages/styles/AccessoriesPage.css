@@ -1,0 +1,580 @@
+/* ── AccessoriesPage ───────────────────────────────────────────────────────── */
+
+.accessories-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.875rem;
+  color: #1a1a1a;
+  min-height: 100%;
+  box-sizing: border-box;
+  animation: accessories-fade-in 0.3s ease;
+}
+
+@keyframes accessories-fade-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Cabeçalho ── */
+.accessories-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Compatibilidade: EquipmentManagementPage ainda usa __top */
+.accessories-page__top {
+  margin-bottom: 0.85rem;
+}
+
+.accessories-page__title {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #123929;
+  letter-spacing: -0.02em;
+}
+
+.accessories-page__subtitle {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ── Abas ── */
+.accessories-page__tabs-shell {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.accessories-page__tabs-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.accessories-page__tabs-nav-btn {
+  flex: 0 0 auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 1px;
+  padding: 0;
+  border: 1px solid #e2e4e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.accessories-page__tabs-nav-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #123929;
+}
+
+.accessories-page__tabs-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.accessories-page__tabs-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.accessories-page__tabs-viewport::before,
+.accessories-page__tabs-viewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.25rem;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.accessories-page__tabs-viewport::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 35%, rgba(255, 255, 255, 0));
+}
+
+.accessories-page__tabs-viewport::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 35%, rgba(255, 255, 255, 0));
+}
+
+.accessories-page__tabs-viewport--hint-start::before { opacity: 1; }
+.accessories-page__tabs-viewport--hint-end::after    { opacity: 1; }
+
+.accessories-page__tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.15rem 1.35rem;
+  border-bottom: 1px solid #e2e4e2;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.accessories-page__tabs::-webkit-scrollbar { display: none; }
+
+.accessories-page__tab {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 0.5rem 0.1rem 0.6rem;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #5c5c5c;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.22s ease;
+}
+
+.accessories-page__tab:hover { color: #222; }
+
+.accessories-page__tab.is-active {
+  color: #123929;
+  font-weight: 600;
+}
+
+.accessories-page__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #123929;
+  border-radius: 1px 1px 0 0;
+  opacity: 0;
+  transform: scaleX(0.88);
+  transform-origin: center;
+  transition:
+    opacity 0.22s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accessories-page__tab.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* ── Barra de filtros ── */
+.accessories-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.accessories-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.accessories-page__filters--wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* AppSelect na barra de filtros — mesma altura e estilo dos inputs */
+.accessories-page__filters .app-select {
+  flex: 0 0 auto;
+}
+
+.accessories-page__filters .app-select .MuiOutlinedInput-root {
+  min-height: 2.4375rem;
+  background-color: var(--filtro-bg);
+  font-size: 0.875rem;
+  border-radius: var(--filtro-raio);
+}
+
+.accessories-page__filters .app-select .MuiSelect-select {
+  padding: 0.6rem 2rem 0.6rem 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--texto-escuro);
+  box-sizing: border-box;
+}
+
+.accessories-page__filters .app-select .MuiOutlinedInput-notchedOutline {
+  border-color: var(--filtro-borda);
+}
+
+.accessories-page__filters .app-select .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--cor-primaria);
+}
+
+.accessories-page__filters .app-select .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--cor-primaria);
+  border-width: 1px;
+}
+
+.accessories-page__filters .app-select .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: var(--filtro-foco-anel);
+}
+
+.accessories-page__filter-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ── Input de busca ── */
+.accessories-page__input {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--filtro-borda);
+  border-radius: var(--filtro-raio);
+  font: inherit;
+  font-size: 0.875rem;
+  background: var(--filtro-bg);
+  color: var(--texto-escuro);
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.accessories-page__input:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: var(--filtro-foco-anel);
+}
+
+.accessories-page__input--search-muted {
+  background: var(--filtro-bg);
+}
+
+.accessories-page__input--id {
+  padding-right: 2rem;
+  min-width: 7rem;
+}
+
+.accessories-page__search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.accessories-page__search-wrap--grow {
+  flex: 0 1 auto;
+  max-width: 20rem;
+  width: 100%;
+}
+
+.accessories-page__search-wrap--grow .accessories-page__input--id {
+  width: 100%;
+}
+
+.accessories-page__search-icon {
+  position: absolute;
+  right: 0.55rem;
+  color: var(--texto-mutado);
+  pointer-events: none;
+  width: 17px;
+  height: 17px;
+}
+
+/* ── Botões da toolbar ── */
+.accessories-page__btn {
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--filtro-raio);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: var(--peso-comum);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease;
+}
+
+.accessories-page__btn--toolbar {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.accessories-page__btn--primary {
+  background: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.accessories-page__btn--primary:hover {
+  background: var(--cor-primaria-hover);
+}
+
+.accessories-page__btn--primary:active {
+  transform: scale(0.98);
+}
+
+.accessories-page__btn--outline {
+  background: #fff;
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+}
+
+.accessories-page__btn--outline:hover {
+  background: var(--filtro-limpar-hover);
+}
+
+.accessories-page__btn--outline:active {
+  transform: scale(0.98);
+}
+
+/* ── Alertas inline ── */
+.accessories-page__alert {
+  margin-bottom: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 7px;
+  background: #fff4f4;
+  color: #8b1c1c;
+  font-size: 0.875rem;
+}
+
+/* ── Acessibilidade ── */
+.accessories-page__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Card da tabela ── */
+.accessories-page__table-wrap {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+
+.accessories-page__table-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Tabela ── */
+.accessories-page__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.accessories-page__table th,
+.accessories-page__table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+  border: none;
+}
+
+.accessories-page__table thead th {
+  font-weight: 700;
+  color: #111827;
+  background: #fff;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.accessories-page__table tbody td {
+  border-bottom: 1px solid #f0f0f0;
+  color: #374151;
+}
+
+.accessories-page__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.accessories-page__table tbody tr:hover td {
+  background-color: #f9fafb;
+}
+
+.accessories-page__table tbody tr:nth-child(even) td {
+  background-color: #fafafa;
+}
+
+.accessories-page__table tbody tr:nth-child(even):hover td {
+  background-color: #f3f4f6;
+}
+
+/* Compatibilidade: EquipmentManagementPage usa is-alt */
+.accessories-page__table tbody tr.is-alt td {
+  background-color: #fafafa;
+}
+
+/* ── Coluna de ações ── */
+.accessories-page__th-actions {
+  text-align: center;
+  width: 6rem;
+}
+
+.accessories-page__actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ── Botões de ícone (editar / excluir) ── */
+.accessories-page__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 0.08rem;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.accessories-page__icon-btn:hover {
+  background: #f0f2f0;
+}
+
+.accessories-page__icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.accessories-page__icon-edit { color: #1565c0; }
+.accessories-page__icon-del  { color: #c62828; }
+
+/* ── Estado vazio / loading ── */
+.accessories-page__muted {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6b7280;
+}
+
+/* ── Grupos (mantido para compatibilidade — EquipmentManagementPage) ── */
+.accessories-page__tr-group .accessories-page__th-group {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: #333;
+  background: #eef0ee;
+  border-bottom: 1px solid #dde0dd;
+  padding: 0.55rem 1rem;
+}
+
+.accessories-page__group-marca  { font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; }
+.accessories-page__group-modelo { font-weight: 500; }
+.accessories-page__group-sep    { color: #888; font-weight: 500; }
+.accessories-page__group-count  { font-weight: 500; color: #5c6560; }
+
+/* ── Animação de painel (usada por EquipmentManagementPage) ── */
+@keyframes accessories-panel-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.accessories-page__panel-reveal {
+  animation: accessories-panel-reveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accessories-page { animation: none; }
+  .accessories-page__panel-reveal { animation: none; }
+  .accessories-page__tab { transition: none; }
+  .accessories-page__tab::after { transition: none; }
+}
+
+/* ════════════════════════════════════════════════
+   Responsividade
+   ════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .accessories-page__title {
+    font-size: 1.45rem;
+  }
+
+  .accessories-page__toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .accessories-page__filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .accessories-page__filter-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .accessories-page__search-wrap--grow {
+    max-width: 100%;
+  }
+
+  .accessories-page__filters .app-select {
+    width: 100%;
+  }
+
+  /* Tabela com scroll horizontal */
+  .accessories-page__table-wrap {
+    overflow: visible;
+  }
+
+  .accessories-page__table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .accessories-page__table {
+    min-width: 600px;
+  }
+}
+
+@media (max-width: 480px) {
+  .accessories-page__title {
+    font-size: 1.25rem;
+  }
+
+  .accessories-page__subtitle {
+    font-size: 0.85rem;
+  }
+
+  .accessories-page__btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .accessories-page__filter-actions {
+    flex-direction: column;
+  }
+
+  .accessories-page__table th,
+  .accessories-page__table td {
+    padding: 0.7rem 0.75rem;
+  }
+}

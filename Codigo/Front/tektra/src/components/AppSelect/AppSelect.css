@@ -1,0 +1,75 @@
+/* ===============================
+   AppSelect — estilo base
+   =============================== */
+
+/* Controle raiz */
+.app-select {
+  min-width: 176px;
+}
+
+/* Caixa do select */
+.app-select .MuiOutlinedInput-root {
+  background-color: var(--filtro-bg);
+  font-size: 0.875rem;
+  border-radius: var(--filtro-raio);
+  transition: box-shadow 0.18s ease;
+}
+
+/* Borda padrão */
+.app-select .MuiOutlinedInput-notchedOutline {
+  border-color: var(--filtro-borda);
+}
+
+/* Borda ao passar o mouse */
+.app-select .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--cor-primaria);
+}
+
+/* Borda ao focar */
+.app-select .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--cor-primaria);
+  border-width: 1px;
+}
+
+/* Anel de foco padronizado */
+.app-select .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: var(--filtro-foco-anel);
+}
+
+/* ===============================
+   Dropdown (Paper + lista)
+   =============================== */
+
+/* Container do menu: 6 itens visíveis, 7º rola */
+.app-select-paper {
+  max-height: 224px !important;
+  overflow-y: auto !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Remove padding interno da lista */
+.app-select-paper .MuiList-root {
+  padding: 4px 0;
+}
+
+/* Itens da lista */
+.app-select-paper .MuiMenuItem-root {
+  font-size: 0.875rem;
+  font-family: var(--fonte-principal);
+  min-height: 36px;
+  padding: 6px 12px;
+}
+
+.app-select-paper .MuiMenuItem-root:hover {
+  background-color: var(--cor-tabela-alt);
+}
+
+.app-select-paper .MuiMenuItem-root.Mui-selected {
+  background-color: rgba(18, 57, 41, 0.08);
+  font-weight: var(--peso-filtro);
+}
+
+.app-select-paper .MuiMenuItem-root.Mui-selected:hover {
+  background-color: rgba(18, 57, 41, 0.14);
+}

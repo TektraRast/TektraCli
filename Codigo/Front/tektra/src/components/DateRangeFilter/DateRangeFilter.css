@@ -1,0 +1,91 @@
+.date-range-filter {
+  flex-shrink: 0;
+}
+
+.date-range-filter__field {
+  width: 200px;
+}
+
+.date-range-filter__field .MuiInputBase-input {
+  font-size: 0.875rem;
+  cursor: pointer;
+  color: var(--texto-escuro);
+  font-family: var(--fonte-principal);
+  font-weight: var(--peso-filtro);
+}
+
+.date-range-filter__field .MuiOutlinedInput-root {
+  background-color: var(--filtro-bg);
+  border-radius: var(--filtro-raio);
+  height: var(--filtro-altura);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.date-range-filter__field .MuiInputBase-input::placeholder {
+  color: rgba(0, 0, 0, 0.38);
+  opacity: 1;
+}
+
+.date-range-filter__field .MuiOutlinedInput-notchedOutline {
+  border-color: var(--filtro-borda);
+}
+
+.date-range-filter__field .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--cor-primaria);
+}
+
+.date-range-filter__field .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--cor-primaria);
+  border-width: 1px;
+}
+
+.date-range-filter__field .MuiOutlinedInput-root.Mui-focused {
+  box-shadow: var(--filtro-foco-anel);
+}
+
+.date-range-filter__field .MuiInputAdornment-root svg {
+  color: var(--texto-mutado);
+}
+
+.date-range-filter__popover {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.date-range-filter__inner {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 288px;
+  box-sizing: border-box;
+}
+
+.date-range-filter__title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--texto-escuro, #2b343c);
+}
+
+.date-range-filter__hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--texto-mutado, #7c8893);
+  font-weight: 600;
+}
+
+.date-range-filter__summary {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--texto-escuro, #2b343c);
+  text-align: center;
+}
+
+.date-range-filter__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
