@@ -1,0 +1,198 @@
+[
+  {
+    "skill": "memory-capture",
+    "mustContain": ["DECISIONS.md", "## Output", "auto_capture"]
+  },
+  {
+    "skill": "dependency-health",
+    "mustContain": ["## Output", "dependency-health", "project.yml"]
+  },
+  {
+    "skill": "pr-review",
+    "mustContain": ["## Output", "commands.test", "verdict"]
+  },
+  {
+    "skill": "repo-migration",
+    "mustContain": ["## Output", "project.yml", "commands"]
+  },
+  {
+    "skill": "acceptance-spec",
+    "mustContain": ["## Output", "Given/When/Then"]
+  },
+  {
+    "skill": "card-refiner",
+    "mustContain": ["## Output", ".github/cards/", "POC vs Prototype vs Spike"]
+  },
+  {
+    "skill": "release-manager",
+    "mustContain": ["## Output", "CHANGELOG"]
+  },
+  {
+    "skill": "project-startup",
+    "mustContain": ["project-discovery", "Output summary", "/setup"]
+  },
+  {
+    "skill": "project-discovery",
+    "mustContain": ["## Output", "project.yml", "project.schema.json"]
+  },
+  {
+    "skill": "pipeline-architect",
+    "mustContain": ["## Output", "hyperion:pipeline", "ci.policy"]
+  },
+  {
+    "skill": "hyperion-ops",
+    "mustContain": ["hyperion:doctor", "hyperion:sync", "/help"]
+  },
+  {
+    "skill": "hypothesis-forge",
+    "mustContain": ["## Output", ".github/memory/discoveries/"]
+  },
+  {
+    "skill": "project-architect",
+    "mustContain": ["## Output", "Blueprint"]
+  },
+  {
+    "skill": "full-audit",
+    "mustContain": ["## Output", ".github/audits/results/"]
+  },
+  {
+    "skill": "security-audit",
+    "mustContain": ["## Output", "application-security"]
+  },
+  {
+    "skill": "testing-strategy",
+    "mustContain": ["## Output", "testing-strategy"]
+  },
+  {
+    "skill": "plantuml-generator",
+    "mustContain": ["## Output", ".github/diagrams/"]
+  },
+  {
+    "skill": "changelog-generator",
+    "mustContain": ["## Output", "CHANGELOG.md"]
+  },
+  {
+    "skill": "integration-bridge",
+    "mustContain": ["## Output", "management"]
+  },
+  {
+    "skill": "cards-sync-setup",
+    "mustContain": ["## Output", "projects-map.json"]
+  },
+  {
+    "file": ".github/agents/implementation-executor.agent.md",
+    "mustContain": ["Never skip tests", "tests_result", "Verification", "phase-verify"]
+  },
+  {
+    "file": ".github/agents/pr-reviewer.agent.md",
+    "mustContain": ["tests_ran", "review-verify", "verdict"]
+  },
+  {
+    "file": ".github/agents/migration.agent.md",
+    "mustContain": ["project-verify", "project.yml"]
+  },
+  {
+    "file": ".github/agents/implementation-plan.agent.md",
+    "mustContain": ["plan-verify"]
+  },
+  {
+    "file": ".github/agents/spec-review.agent.md",
+    "mustContain": ["spec-review-verify", "verdict"]
+  },
+  {
+    "file": ".github/agents/release.agent.md",
+    "mustContain": ["release-verify"]
+  },
+  {
+    "file": ".github/agents/audit-runner.agent.md",
+    "mustContain": ["audit-verify", "Executive Summary", "Cross-cutting Themes"]
+  },
+  {
+    "file": ".github/docs/meta/definition-of-done.md",
+    "mustContain": [
+      "phase-verify",
+      "project-verify",
+      "review-verify",
+      "plan-verify",
+      "spec-review-verify",
+      "release-verify",
+      "audit-verify"
+    ]
+  },
+  {
+    "skill": "project-discovery",
+    "mustContain": ["hyperion:project-verify", "uncertainties"]
+  },
+  {
+    "skill": "pr-review",
+    "mustContain": ["review-verify", "tests_ran", "project.yml"]
+  },
+  {
+    "skill": "adr-generator",
+    "mustContain": [".github/docs/adr/ADR-{NNN}-{slug}.md", "Superseded by ADR-{NNN}"]
+  },
+  {
+    "skill": "pr-writer",
+    "mustContain": ["i18n.multilingual", "<details><summary>English</summary>", "wait for approval", "## Output"]
+  },
+  {
+    "skill": "readme-updater",
+    "mustContain": ["NEVER rewrite the README from scratch", "WAIT for approval", "## Output"]
+  },
+  {
+    "skill": "refactor-guide",
+    "mustContain": ["characterization tests", "Never batch multiple refactorings in one commit.", "## Output"]
+  },
+  {
+    "skill": "sprint-retro",
+    "mustContain": ["Start / Stop / Continue", ".github/docs/retros/", "## Output"]
+  },
+  {
+    "skill": "architecture-audit",
+    "mustContain": ["ARCH-<PHASE>-<NN>", "Read-only by default.", "## Output"]
+  },
+  {
+    "skill": "code-review",
+    "mustContain": ["DEV-<PHASE>-<NN>", "Read-only by default.", "## Output", "OWASP Top 10", "Spec & scenarios"]
+  },
+  {
+    "skill": "devops-audit",
+    "mustContain": ["OPS-<PHASE>-<NN>", "pipeline-architect", "## Output"]
+  },
+  {
+    "skill": "po-audit",
+    "mustContain": ["Read-only by default.", "Prioritized action plan", "## Output"]
+  },
+  {
+    "skill": "tech-debt-tracker",
+    "mustContain": ["Priority = Impact × Interest Rate ÷ Effort", "tech-debt-inventory.md", "## Output"]
+  },
+  {
+    "skill": "ux-audit",
+    "mustContain": ["UX-<PHASE>-<NN>", "canonical decision", "## Output"]
+  },
+  {
+    "skill": "feature-flag-manager",
+    "mustContain": [".github/docs/flags/{flag_name}.md", "Removal date", "## Output"]
+  },
+  {
+    "skill": "api-contract-guide",
+    "mustContain": [".github/docs/api/{name}-contract.md", "When in doubt, treat it as breaking", "## Output"]
+  },
+  {
+    "skill": "eng-metrics",
+    "mustContain": [".github/audits/results/_summary/eng-metrics-{date}.md", "Not computable", "## Output"]
+  },
+  {
+    "skill": "compliance-audit",
+    "mustContain": [".github/audits/results/compliance/compliance-signals-{date}.md", "This is not legal advice and does not certify compliance."]
+  },
+  {
+    "skill": "ai-fluency",
+    "mustContain": ["## Output", "Fundamentos", "Harness"]
+  },
+  {
+    "skill": "smoke",
+    "mustContain": ["## Output", ".github/plans/specs/", "reports. It does not fix"]
+  }
+]
